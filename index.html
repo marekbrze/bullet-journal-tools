@@ -269,6 +269,19 @@ footer .links { display: flex; gap: 14px; }
   .card { display: grid; grid-template-columns: 40px 1fr; gap: 4px 16px; min-height: 0; padding: 18px; }
   .card .ic { grid-row: 1 / span 2; margin: 2px 0 0; }
 }
+/* Home: Reviews as a feature card above the grid */
+.card.feature {
+  display: grid; grid-template-columns: 56px 1fr; gap: 6px 20px; height: auto; min-height: 0; padding: 28px;
+  border-color: var(--faint); margin-bottom: 0;
+}
+.card.feature .ic { grid-row: 1 / span 2; width: 56px; height: 56px; margin: 0; }
+.card.feature .name { grid-column: 2; grid-row: 1; font-size: 26px; }
+.card.feature .meta { grid-column: 2; grid-row: 2; font-size: 16px; }
+.group-label { margin: 32px 0 12px; font-size: 13px; color: var(--muted); }
+@media (max-width: 520px) {
+  .card.feature { grid-template-columns: 44px 1fr; padding: 22px 18px; }
+  .card.feature .ic { width: 44px; height: 44px; }
+}
 </style>
 </head>
 <body>
@@ -276,6 +289,12 @@ footer .links { display: flex; gap: 14px; }
   <div class="crumbs home-crumbs"><span class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8.2 7.7l3.6 3.6M11.8 7.7l-3.6 3.6" stroke="var(--bg)" stroke-width="1.6" stroke-linecap="round"/><rect x="14" y="8" width="10" height="3" rx="1.5" fill="var(--bg)"/><circle cx="10" cy="16" r="1.9" fill="var(--bg)" opacity=".7"/><rect x="14" y="14.5" width="8" height="3" rx="1.5" fill="var(--bg)" opacity=".7"/><circle cx="10" cy="22.5" r="1.9" fill="var(--bg)" opacity=".45"/><rect x="14" y="21" width="5" height="3" rx="1.5" fill="var(--bg)" opacity=".45"/></svg>Notebook tools</span></div>
   <h1>Notebook tools</h1>
   <p class="lead home-lead">Small helpers for a paper notebook. Each one works in the browser, on your phone and offline.</p>
+  <a class="card feature" href="reviews/index.html">
+    <svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8.2 7.7l3.6 3.6M11.8 7.7l-3.6 3.6" stroke="var(--bg)" stroke-width="1.6" stroke-linecap="round"/><rect x="14" y="8" width="10" height="3" rx="1.5" fill="var(--bg)"/><circle cx="10" cy="16" r="1.9" fill="var(--bg)" opacity=".7"/><rect x="14" y="14.5" width="8" height="3" rx="1.5" fill="var(--bg)" opacity=".7"/><circle cx="10" cy="22.5" r="1.9" fill="var(--bg)" opacity=".45"/><rect x="14" y="21" width="5" height="3" rx="1.5" fill="var(--bg)" opacity=".45"/></svg>
+    <span class="name">Reviews<svg class="go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></span>
+    <span class="meta">Checklists for the morning, evening, week, month and chapter.</span>
+  </a>
+  <p class="group-label">More tools</p>
   <ul class="cards">
     <li><a class="card" href="start/index.html">
       <svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M12 9.5l11 6.5-11 6.5z" fill="var(--bg)"/></svg>
@@ -296,11 +315,6 @@ footer .links { display: flex; gap: 14px; }
       <svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M21.5 12.5a6.5 6.5 0 1 0 1 5" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M22.5 8.5v4.5H18" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span class="name">Reset<svg class="go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></span>
       <span class="meta">Something went wrong? A short way back to what you control.</span>
-    </a></li>
-    <li><a class="card" href="reviews/index.html">
-      <svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8.2 7.7l3.6 3.6M11.8 7.7l-3.6 3.6" stroke="var(--bg)" stroke-width="1.6" stroke-linecap="round"/><rect x="14" y="8" width="10" height="3" rx="1.5" fill="var(--bg)"/><circle cx="10" cy="16" r="1.9" fill="var(--bg)" opacity=".7"/><rect x="14" y="14.5" width="8" height="3" rx="1.5" fill="var(--bg)" opacity=".7"/><circle cx="10" cy="22.5" r="1.9" fill="var(--bg)" opacity=".45"/><rect x="14" y="21" width="5" height="3" rx="1.5" fill="var(--bg)" opacity=".45"/></svg>
-      <span class="name">Reviews<svg class="go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></span>
-      <span class="meta">Checklists for the morning, evening, week, month and chapter.</span>
     </a></li>
   </ul>
 </div></main>

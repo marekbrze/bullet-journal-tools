@@ -162,19 +162,18 @@ kbd {
 .item.done .d, .item.done .s { opacity: .6; }
 
 .extra { padding: 0 4px 14px 44px; }
+.check > li.sub { margin-left: 44px; border-bottom-style: dashed; }
+.check > li.sub .item { padding: 10px 4px; }
 .toggle { background: none; border: 0; padding: 0; font-size: 13px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
 .toggle:hover { color: var(--text); }
 .toggle svg { width: 12px; height: 12px; transition: transform .15s; }
 .toggle[aria-expanded="true"] svg { transform: rotate(90deg); }
 
-.filtr { margin-top: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 6px 16px; box-shadow: var(--shadow); }
-.filtr .step { display: grid; grid-template-columns: 20px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
-.filtr .step:last-of-type { border-bottom: 0; }
-.filtr .k { color: var(--faint); font-variant-numeric: tabular-nums; }
-.filtr p { margin: 0; }
-.filtr p span { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
-.verdict { border-top: 1px solid var(--line); padding: 10px 0 8px; font-size: 13px; color: var(--muted); }
-.verdict b { color: var(--text); }
+.steps { margin: 10px 0 0; padding-left: 20px; font-size: 14px; color: var(--muted); }
+.steps li { padding: 4px 0 4px 4px; }
+.steps li::marker { color: var(--faint); }
+.steps strong, .steps-verdict b { color: var(--text); font-weight: 550; }
+.steps-verdict { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
 
 .qs { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; font-size: 14px; color: var(--muted); }
 .qs li { padding-left: 14px; position: relative; }
@@ -242,6 +241,7 @@ footer .links { display: flex; gap: 14px; }
   .actions .spacer { display: none; }
   .qs, .legenda { grid-template-columns: 1fr; }
   .extra { padding-left: 4px; }
+  .check > li.sub { margin-left: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -278,14 +278,17 @@ footer .links { display: flex; gap: 14px; }
         id: 'morning', group: 'daily', title: 'Morning', when: 'In the morning, before the day gets going', time: '5–10 min',
         sections: [{
           items: [
+            { t: 'Yesterday', d: 'Fill in what happened yesterday that isn’t on the page yet. Add those events to the days on the monthly calendar.', s: 'A quick check that nothing is missing before the new day starts.' },
             { t: 'New day page', d: 'Date, day of the week, page number.', s: 'Set it up on the day itself, or the evening before at the earliest.' },
+            { t: 'Affirmations', d: 'Below the date, write affirmations tied to the big goal you’re working toward.' },
             { t: 'Brain dump', d: 'Jot down whatever has been on your mind since you woke up.' },
             { t: 'Recent days', d: 'Look through the pages from the last few days.' },
-            { t: 'Notes {–}', d: 'Done with it? Leave it. Keeps coming back, or you want to dig into it? Change it to {+}.', s: '{+} marks a topic for longer writing, e.g. in the weekly review.' },
-            { t: 'Tasks {•}', d: 'For each one, decide: do it, hand it off or let it go.' },
-            { t: 'Due today', d: 'Look for entries dated today on the monthly list and recent pages. Run them through the filter. Copy the ones that stay onto today’s page with {*}, and mark the originals {>}.', key: true, extra: FILTER },
-            { t: 'Weekly plan', d: 'Take the next {*} task from the week’s list for today. Mark it {>} there.' },
-            { t: 'Goals', d: 'Look at your goals page. Make sure one of today’s steps moves a goal forward.', link: ['../goals/index.html', 'Open Goals'] },
+            { t: 'Notes {–}', d: 'Done with it? Leave it. Keeps coming back, or you want to dig into it? Change it to {+}.', s: '{+} marks a topic for longer writing, e.g. in the weekly review.', sub: true },
+            { t: 'Tasks {•}', d: 'For each one, decide: do it, hand it off or let it go.', sub: true },
+            { t: 'Pick today’s tasks', d: 'Choose today’s tasks from three places.', key: true },
+            { t: 'Weekly plan', d: 'Take the next {*} task from the week’s list for today. Mark it {>} there.', sub: true },
+            { t: 'Monthly plan', d: 'Look for entries dated today on the monthly list and recent pages. Run them through the filter. Copy the ones that stay onto today’s page with {*}, and mark the originals {>}.', extra: FILTER, sub: true },
+            { t: 'Goals', d: 'Look at your goals page. Make sure one of today’s steps moves a goal forward.', link: ['../goals/index.html', 'Open Goals'], sub: true },
             { t: 'Three priorities', d: 'Three things for today at most, marked {*}.', s: 'Pick what serves this week’s intention. With five priorities, none of them really comes first.', key: true, link: ['../start/index.html', 'Stuck on one? Open Start'] },
           ],
           notes: [['Don’t', 'carry over every open task from previous days. The weekly review handles them in bulk.']],
@@ -295,12 +298,12 @@ footer .links { display: flex; gap: 14px; }
         id: 'evening', group: 'daily', title: 'Evening', when: 'At the end of the day, screens off', time: '5–10 min',
         sections: [{
           items: [
-            { t: 'Screens off', d: 'Your notebook is the last thing you look at today.' },
-            { t: 'Empty your head', d: 'Write down whatever is still going round in your head. Fill in the gaps in today’s notes.' },
-            { t: 'Tick off what’s done', d: '{×} on everything finished. If you did something you never wrote down, add it and tick it too.', s: 'A full list of what you did shows how much you really get done in a day.', key: true },
-            { t: 'Anyone else?', d: 'Could someone else do any of what’s left?' },
-            { t: 'Filter', d: 'Run the rest through the filter. Can’t say why you’re doing it? Cross it out.', s: 'Before you cross something out, ask what it’s for. A dull task can be a step towards something you care about. What passes stays open here, and the weekly review picks it up.', key: true, extra: FILTER, open: true },
-            { t: 'Dates', d: 'Anything on today’s page tied to a date: this month → the monthly list ({>}), later → the future log or calendar ({<}).', s: 'This is where the day page gets emptied of things that belong somewhere else.' },
+            { t: 'What happened today?', d: 'Write down the important events of the day while you still remember them. Add them to today’s day on the monthly calendar too.', s: 'The monthly calendar should show everything that happened, so nothing is missing at the monthly review.' },
+            { t: 'Empty your head', d: 'Write down whatever is still going round in your head. Any ideas, or something interesting worth noting? Put it down too. Fill in the gaps in today’s notes.' },
+            { t: 'Process the task list', d: 'Go through today’s tasks, one step at a time.', key: true },
+            { t: 'Tick off what’s done', d: '{×} on everything finished. If you did something you never wrote down, add it and tick it too.', s: 'A full list of what you did shows how much you really get done in a day.', key: true, sub: true },
+            { t: 'Dates', d: 'Anything on today’s page tied to a date: this month → the monthly list ({>}), later → the future log or calendar ({<}).', s: 'This is where the day page gets emptied of things that belong somewhere else.', sub: true },
+            { t: 'Filter', d: 'Run the rest through the filter. Can’t say why you’re doing it? Cross it out.', s: 'Before you cross something out, ask what it’s for. A dull task can be a step towards something you care about. What passes stays open here, and the weekly review picks it up.', key: true, extra: FILTER, open: true, sub: true },
             { t: 'One win', d: 'Write down one thing that went well today, however small.', s: 'Evidence for the days your head says nothing works. Something went wrong instead? Reset it before bed.', link: ['../reset/index.html', 'Open Reset'] },
             { t: 'Headline', d: 'Next to the date, write the one event that best sums up the day.', s: 'These headlines become the timeline in the weekly and monthly reviews.' },
           ],
@@ -433,13 +436,14 @@ footer .links { display: flex; gap: 14px; }
       hintKey: 'key step', hintKbd: '<kbd>X</kbd> ticks the next one · <kbd>Z</kbd> undo · <kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>Space</kbd> toggles',
       saved: t => `${t}: saved`, savedPart: (t, n, all) => `${t}: saved (${n} of ${all})`,
       histLead30: s => 'Last 30 days: ' + s, histEmpty: 'Nothing yet. Finished reviews will show up here.',
-      extras: { filter: 'Filter', qs: 'Reflection prompts', spread: 'Spread layout', quad: 'Four boxes' },
+      extras: { filter: 'Filter questions', qs: 'Reflection prompts', spread: 'Spread layout', quad: 'Four boxes' },
       spread: [['Left · past week', 'reflection'], ['Right · coming week', 'tasks · intention · <span class="g">*</span>']],
       quad: [['What worked', 'how you work'], ['More of this', 'what’s good for me'], ['What didn’t work', 'how you work'], ['Less of this', 'what isn’t good for me']],
       filter: [
         ['<strong>Is it necessary?</strong> Would skipping it have serious consequences: work, bills, official matters?', 'Keep asking “why?” until you get to the heart of it. Choose actions you can influence, not outcomes. Yes → it stays. No → next.'],
         ['<strong>Does it matter</strong> to me or to the people close to me?', 'At work, if you don’t know why, ask. In private life, check whether an old idea still interests you. Yes → it stays. No or not sure → next.'],
         ['<strong>What happens if I never do it?</strong>', 'Nothing? Cross it out, no guilt. Something you care about suffers, like a relationship? Then the task makes sense.'],
+        ['<strong>Could someone else do it?</strong>', 'Yes → hand it off. No → next.'],
         ['<strong>Rewrite it by hand.</strong> The last sieve.', 'Not worth a minute of rewriting? Let it go.'],
       ],
       verdict: '<b>Three “no”s</b> → cross it out. It stays → <span class="g">&gt;</span> rewrite only what you’ll do in this period.',
@@ -611,11 +615,7 @@ footer .links { display: flex; gap: 14px; }
   }
 
   function filterHtml() {
-    return `
-      <div class="filtr">
-        ${T.filter.map(([q, s], i) => `<div class="step"><span class="k">${i + 1}</span><p>${q}<span>${s}</span></p></div>`).join('')}
-        <div class="verdict">${T.verdict}</div>
-      </div>`;
+    return `<ol class="steps">${T.filter.map(([q, st]) => `<li>${q} <span>${st}</span></li>`).join('')}</ol><p class="steps-verdict">${T.verdict}</p>`;
   }
   const cells = (rows, cls) => `<div class="spread${cls ? ' ' + cls : ''}">${rows.map(([b, s]) => `<div><b>${b}</b>${s}</div>`).join('')}</div>`;
   const EXTRAS = {
@@ -630,19 +630,20 @@ footer .links { display: flex; gap: 14px; }
     const done = new Set(p ? p.done : []);
     const total = TOTAL(r), n = done.size;
     const pct = Math.round(n / total * 100);
-    let idx = 0;
+    let idx = 0, subIdx = 0;
     const stale = p && p.started && daysAgo(p.started) > 0 && r.group === 'daily' && n > 0;
 
     const sections = r.sections.map((s, si) => `
       ${s.phase ? `<p class="phase"><b>${s.phase[0]}</b>${s.phase[1]}</p>` : ''}
       <ol class="check">
         ${s.items.map((it, ii) => {
-          const k = `${si}.${ii}`, num = ++idx, on = done.has(k);
+          const k = `${si}.${ii}`, on = done.has(k);
+          const num = it.sub ? `${idx}.${++subIdx}` : (subIdx = 0, ++idx);
           const exKey = `${r.id}:${k}`;
           const ex = it.extra && EXTRAS[it.extra];
           const open = ex && (openExtras.has(exKey) || (it.open && !openExtras.has('!' + exKey)));
           return `
-          <li>
+          <li${it.sub ? ' class="sub"' : ''}>
             <button class="item ${on ? 'done' : ''}" data-act="tick" data-k="${k}" role="checkbox" aria-checked="${on}">
               <span class="box">${ICON_CHECK}</span>
               <span>
