@@ -276,129 +276,119 @@ footer .links { display: flex; gap: 14px; }
     reviews: [
       {
         id: 'morning', group: 'daily', title: 'Morning', when: 'In the morning, before the day gets going', time: '5–10 min',
-        sections: [{
-          items: [
-            { t: 'Yesterday', d: 'Fill in what happened yesterday that isn’t on the page yet. Add those events to the days on the monthly calendar.', s: 'A quick check that nothing is missing before the new day starts.' },
-            { t: 'New day page', d: 'Date, day of the week, page number.', s: 'Set it up on the day itself, or the evening before at the earliest.' },
-            { t: 'Affirmations', d: 'Below the date, write affirmations tied to the big goal you’re working toward.' },
-            { t: 'Brain dump', d: 'Jot down whatever has been on your mind since you woke up.' },
-            { t: 'Recent days', d: 'Look through the pages from the last few days.' },
-            { t: 'Notes {–}', d: 'Done with it? Leave it. Keeps coming back, or you want to dig into it? Change it to {+}.', s: '{+} marks a topic for longer writing, e.g. in the weekly review.', sub: true },
-            { t: 'Tasks {•}', d: 'For each one, decide: do it, hand it off or let it go.', sub: true },
-            { t: 'Pick today’s tasks', d: 'Choose today’s tasks from three places.', key: true },
-            { t: 'Weekly plan', d: 'Take the next {*} task from the week’s list for today. Mark it {>} there.', sub: true },
-            { t: 'Monthly plan', d: 'Look for entries dated today on the monthly list and recent pages. Run them through the filter. Copy the ones that stay onto today’s page with {*}, and mark the originals {>}.', extra: FILTER, sub: true },
-            { t: 'Goals', d: 'Look at your goals page. Make sure one of today’s steps moves a goal forward.', link: ['../goals/index.html', 'Open Goals'], sub: true },
-            { t: 'Three priorities', d: 'Three things for today at most, marked {*}.', s: 'Pick what serves this week’s intention. With five priorities, none of them really comes first.', key: true, link: ['../start/index.html', 'Stuck on one? Open Start'] },
-          ],
-          notes: [['Don’t', 'carry over every open task from previous days. The weekly review handles them in bulk.']],
-        }],
+        sections: [
+          { phase: ['A', 'New page'], items: [
+            { t: 'Yesterday', d: 'Add anything missing from yesterday, on its page and on the monthly calendar.' },
+            { t: 'New day page', d: 'Date, day of the week, page number.' },
+            { t: 'Affirmations', d: 'Below the date: a few lines tied to the big goal you’re working toward.' },
+            { t: 'Brain dump', d: 'Whatever has been on your mind since you woke up.' },
+          ]},
+          { phase: ['B', 'Recent days'], items: [
+            { t: 'Notes {–}', d: 'Done with it? Leave it. Keeps coming back? Change it to {+} for the weekly review.' },
+            { t: 'Open tasks {•}', d: 'For each one: do it, hand it off or let it go.' },
+          ]},
+          { phase: ['C', 'Today’s tasks'], items: [
+            { t: 'From the week', d: 'Take the next {*} task from the weekly list. Mark it {>} there.' },
+            { t: 'From the month', d: 'Entries dated today go onto today’s page. Mark the originals {>}.', extra: FILTER },
+            { t: 'Goals', d: 'Make sure one of today’s tasks moves a goal forward.', link: ['../goals/index.html', 'Open Goals'] },
+            { t: 'Three priorities', d: 'At most three, marked {*}. Pick what serves this week’s focus.', key: true, link: ['../start/index.html', 'Stuck on one? Open Start'] },
+          ]},
+        ],
       },
       {
         id: 'evening', group: 'daily', title: 'Evening', when: 'At the end of the day, screens off', time: '5–10 min',
-        sections: [{
-          items: [
-            { t: 'What happened today?', d: 'Write down the important events of the day while you still remember them. Add them to today’s day on the monthly calendar too.', s: 'The monthly calendar should show everything that happened, so nothing is missing at the monthly review.' },
-            { t: 'Empty your head', d: 'Write down whatever is still going round in your head. Any ideas, or something interesting worth noting? Put it down too. Fill in the gaps in today’s notes.' },
-            { t: 'Process the task list', d: 'Go through today’s tasks, one step at a time.', key: true },
-            { t: 'Tick off what’s done', d: '{×} on everything finished. If you did something you never wrote down, add it and tick it too.', s: 'A full list of what you did shows how much you really get done in a day.', key: true, sub: true },
-            { t: 'Dates', d: 'Anything on today’s page tied to a date: this month → the monthly list ({>}), later → the future log or calendar ({<}).', s: 'This is where the day page gets emptied of things that belong somewhere else.', sub: true },
-            { t: 'Filter', d: 'Run the rest through the filter. Can’t say why you’re doing it? Cross it out.', s: 'Before you cross something out, ask what it’s for. A dull task can be a step towards something you care about. What passes stays open here, and the weekly review picks it up.', key: true, extra: FILTER, open: true, sub: true },
-            { t: 'One win', d: 'Write down one thing that went well today, however small.', s: 'Evidence for the days your head says nothing works. Something went wrong instead? Reset it before bed.', link: ['../reset/index.html', 'Open Reset'] },
-            { t: 'Headline', d: 'Next to the date, write the one event that best sums up the day.', s: 'These headlines become the timeline in the weekly and monthly reviews.' },
-          ],
-          notes: [['Start', 'Begin with the minimum: three things for today, in the morning. Short and daily beats long and now and then. Keep skipping the review? Make it shorter. A phone reminder helps.']],
-        }],
+        sections: [
+          { phase: ['A', 'Look back'], items: [
+            { t: 'What happened today?', d: 'The important events, on today’s page and on the monthly calendar.' },
+            { t: 'Empty your head', d: 'Whatever is still going round: thoughts, ideas, anything worth noting.' },
+          ]},
+          { phase: ['B', 'Task list'], items: [
+            { t: 'Tick off what’s done', d: '{×} on everything finished. Did something you never wrote down? Add it and tick it.', key: true },
+            { t: 'Dates', d: 'Tied to a date this month → the monthly list {>}. Later → the future log {<}.' },
+            { t: 'Filter', d: 'Run the rest through the filter. Can’t say why you’re doing it? Cross it out.', key: true, extra: FILTER },
+          ]},
+          { phase: ['C', 'Close the day'], items: [
+            { t: 'One win', d: 'One thing that went well today, however small.', link: ['../reset/index.html', 'Something went wrong? Open Reset'] },
+            { t: 'Headline', d: 'Next to the date: the one event that best sums up the day.' },
+          ]},
+        ],
       },
       {
         id: 'week', group: 'cyclic', title: 'Week', when: 'Same day every week', time: null,
         sections: [
-          {
-            phase: ['A', 'Look back'],
-            items: [
-              { t: 'Timeline', d: 'In the monthly log, add the main events of the past week. You’ll find them in the day headlines.', s: 'A week that spans two months: each day goes into its own month’s timeline.' },
-              { t: 'Flip through', d: 'Leaf through this month’s day pages and weekly logs. Don’t read every line, let your eye run over them to remember how the past days went.', s: 'Watch for what catches your eye: {+} notes, tasks that keep coming back, days with nothing written. They’re material for the reflection in the next steps. Close reading comes in the monthly review.' },
-              { t: 'Left page', d: 'Start the weekly log. Title: the dates of the past week.', extra: 'spread' },
-              { t: 'Reflection', d: 'Short version: a few bullet points with takeaways. Long version: free writing, a page or two. Look for topics next to {+}.', s: 'Write down takeaways and feelings. The events are already in the timeline.', key: true },
-              { t: 'Read what you wrote', d: 'Notice the tone. What mood comes through?', s: 'One area of life collects lots of tasks → check what’s going on there. Sadness keeps coming up → look for the source. Day pages are missing → you have too much on your plate, so lighten the calendar this week.', key: true },
-            ],
-            notes: [['Month end?', 'If the weekly review falls on the same day as the monthly one, do the monthly review first. The week then draws from the new monthly list.']],
-          },
-          {
-            phase: ['B', 'Look ahead'],
-            items: [
-              { t: 'Right page', d: 'Task list. Title: the dates of the coming week.' },
-              { t: 'From the reflection', d: 'Start with the tasks that came out of it. Ideas for later go on a day page or into a collection.' },
-              { t: 'From the month', d: 'Take what’s due this week from the monthly list and mark it {>} there. Split big things into steps spread across the days.', link: ['../defuse/index.html', 'Something feels too big? Defuse'] },
-              { t: 'Open {•}', d: 'From the past week’s day pages and last week’s list, carry over only what you’ll actually do this week. Mark the originals {>}.', extra: FILTER },
-              { t: 'Intention', d: 'In one sentence: what is this week about? Write it next to the dates.', key: true },
-              { t: 'Priorities', d: 'Mark with {*} the tasks that best serve the intention.', key: true },
-            ],
-            notes: [['Relax', 'Whatever you don’t carry over won’t get lost. It comes back at the next review.']],
-          },
+          { phase: ['A', 'Set up'], items: [
+            { t: 'Reflection pages', d: 'One or two empty pages. Title: the dates of the past week.' },
+            { t: 'New weekly spread', d: 'Left page: tasks for the coming week. Right page: the seven days with what’s planned.', extra: 'spread' },
+          ], notes: [['Month ends this week?', 'Skip step 2. Set up the spread after the monthly review.']] },
+          { phase: ['B', 'Look back'], items: [
+            { t: 'Quick thoughts', d: 'A few lines straight away, before you look anything up.' },
+            { t: 'Flip through the week', d: 'Last week’s day pages and spread. Watch for {+} notes and tasks that keep coming back.' },
+            { t: 'Longer reflection', d: 'The week as a whole: what happened, how you felt, what you take from it.', key: true },
+            { t: 'Read what you wrote', d: 'Notice the tone. What mood comes through?', key: true, extra: 'signals' },
+          ]},
+          { phase: ['C', 'Look ahead'], items: [
+            { t: 'From the reflection', d: 'Turn what you learned into tasks and put them on the list first. Ideas for later go on a day page or into a collection.', key: true },
+            { t: 'Last week’s tasks', d: '{×} what’s done. Carry over only the most important open tasks and mark the originals {>}.', extra: FILTER },
+            { t: 'Monthly tasks', d: 'Take what belongs to this week and mark it {>} on the monthly list. Anything with a day goes into the grid.' },
+            { t: 'Goals', d: 'Look at your goals pages. Add this week’s step for each goal to the task list.', link: ['../goals/index.html', 'Open Goals'] },
+            { t: 'Focus', d: 'At the bottom of the task page: one sentence on what this week is about. Then mark with {*} the tasks that serve it.', key: true },
+          ]},
         ],
       },
       {
         id: 'month', group: 'cyclic', title: 'Month', when: 'Last or first days of the month', time: null,
         sections: [
-          {
-            phase: ['A', 'Look back'],
-            items: [
-              { t: 'Timeline', d: 'Finish the timeline for the month that’s ending.' },
-              { t: 'Task list', d: 'Bring it up to date: {×}, {>}, crossed out.' },
-              { t: 'Side by side', d: 'Compare events with tasks. What might have affected what?', s: 'You’re looking for links, e.g. between a goal that isn’t moving and a habit that gets in its way.' },
-              { t: 'Read the month', d: 'All the day and week pages. With curiosity, not judgement.' },
-              { t: 'Reflection', d: 'On the first free spread after the last day of the month. Write more if you have time.', s: 'Write down what this month taught you. Use any {+} still waiting.', key: true, extra: 'qs', open: true },
-            ],
-            notes: [['Not done', 'Instead of blaming yourself, ask why. Too big → split it. Can’t see the point → find one or let it go. Doesn’t have to be mine, doesn’t have to be now → hand it off or let it go. Too much at once → I’m taking on more than I have time for.']],
-          },
-          {
-            phase: ['B', 'Look ahead: migration'],
-            items: [
-              { t: 'New monthly log', d: 'After the reflection. Title: the name of the month. Left page: timeline, right page: tasks.', s: 'Timeline: one line per day with the weekday’s initial, a rule between weeks. Fill it in after the fact.' },
-              { t: 'Migration', d: 'Go through the old month once more. Run open {•} through the filter and move them to the new list or into a collection.', s: 'Filter again, because things may have changed over the month.', key: true, extra: FILTER },
-              { t: 'Future log', d: 'Bring over whatever is due this month.' },
-              { t: 'From the reflection', d: 'Add the tasks that came out of it.' },
-              { t: 'Clarify', d: 'Rewrite any vague task so it’s clear what to do.' },
-              { t: 'Tidy up', d: 'Move entries that belong in existing collections there. Several related entries? Start a collection and move over only what still matters.' },
-              { t: 'Endless migrations', d: 'A task you’re moving yet again is probably too big. Split it or give it its own collection.' },
-              { t: 'Collections', d: 'Which ones do you actually use? Leave the unused ones behind. Redesign the awkward ones, keeping what worked.', s: 'A collection you no longer need is a normal part of the process.' },
-              { t: '3 + 3', d: 'One thing that drains you: three small steps to cut it down. The one that interests you most: three small steps to explore it. All of it goes on the list.', s: 'Small means really small: fifteen minutes a day, one conversation, one book.', key: true },
-              { t: 'Goals check-in', d: 'Go through the check-in for each goal: reread it, is it still yours, milestones, the next 30 days.', s: 'The 3 + 3 steps can go straight into a goal.', key: true, link: ['../goals/index.html#/r/checkin', 'Open the goal check-in'] },
-              { t: 'Index', d: 'Add the new monthly log to the index.' },
-            ],
-          },
+          { phase: ['A', 'Set up'], items: [
+            { t: 'Reflection pages', d: 'Two empty pages right after the last day of the month.' },
+            { t: 'New monthly spread', d: 'Left page: the calendar, one line per day. Right page: tasks for the month.' },
+            { t: 'New weekly spread', d: 'Set up the first week of the new month now. The weekly review fills it in.' },
+            { t: 'Index', d: 'Add the new month to the index.' },
+          ]},
+          { phase: ['B', 'Look back'], items: [
+            { t: 'Close the old month', d: 'Check the calendar has every day. Update the task list: {×}, {>}, crossed out.' },
+            { t: 'Quick thoughts', d: 'A few lines straight away, before you read anything.' },
+            { t: 'Read the month', d: 'Day pages and weekly reflections. Put events next to tasks: what affected what?' },
+            { t: 'Longer reflection', d: 'What this month taught you. With curiosity, not judgement.', key: true, extra: ['qs', 'whynot'] },
+          ]},
+          { phase: ['C', 'Plan the month'], items: [
+            { t: 'From the reflection', d: 'Turn what you learned into tasks and put them on the list first.', key: true },
+            { t: 'Open tasks', d: 'Run every open {•} from the old month through the filter. Rewrite vague ones clearly. Split those you keep moving.', key: true, extra: FILTER },
+            { t: 'Future log', d: 'Bring over whatever is due this month.' },
+            { t: 'Goals', d: 'Do the check-in for each goal. Add this month’s steps to the task list.', key: true, link: ['../goals/index.html#/r/checkin', 'Open the goal check-in'] },
+            { t: '3 + 3', d: 'Three small steps to shrink what drains you most, and three to spend more time on what interests you most. All six go on the task list.' },
+            { t: 'Collections', d: 'Move stray entries into their collections. Leave behind the ones you no longer use.' },
+            { t: 'Focus', d: 'At the bottom of the task page: one sentence on what this month is about.', key: true },
+          ], notes: [['Weekly review next', 'The weekly spread is ready. Start the weekly review from B.']] },
         ],
       },
       {
         id: 'chapter', group: 'cyclic', title: 'Chapter', when: 'When the notebook is full', time: null,
         sections: [
-          {
-            phase: ['A', 'First pass: lessons'],
-            items: [
-              { t: 'Chapter log', d: 'A free spread at the back of the notebook. Title: the dates it covers. Divide it into four boxes.', s: 'The left page is about how you work. The right page: what was good for you and what wasn’t (activities, people, habits).', extra: 'quad', open: true },
-              { t: 'The whole notebook', d: 'Read it cover to cover and fill in the four boxes.', s: 'The timelines remind you how the months went. The reflections add the detail.', key: true },
-              { t: 'Reflection', d: 'On the next spread, gather the main lessons.' },
-            ],
-            notes: [['Month end?', 'A notebook usually ends with a month. Do the monthly look-back in the old notebook, then the monthly migration straight into the new one.']],
-          },
-          {
-            phase: ['B', 'Second pass: new notebook'],
-            items: [
-              { t: 'Index', d: 'Put a {•} next to every collection. Still useful: leave it open. Not needed: {×}. For each one, think about why.', s: 'There is one test: does this collection do anything for you today?' },
-              { t: 'New notebook', d: 'Get the notebook ready. Write down your intention: the current one if it still fits, or a new one from the reflection.' },
-              { t: 'Core collections', d: 'Set up the core collections you actually use. Copy over future log entries that are still ahead.' },
-              { t: 'Open {•}', d: 'As in the monthly migration. Things for this month go into the new monthly log.', extra: FILTER },
-              { t: 'Collections {•}', d: 'Move them one at a time. First improve the layout: what was unnecessary, what was missing. Then copy over only the content you still need.', s: 'Add each one to the new index. Everything else stays in the old notebook, and you can always look it up there.', key: true },
-            ],
-          },
+          { phase: ['A', 'Set up'], items: [
+            { t: 'Chapter log', d: 'The spread you reserved at the end. None? The last free one at the back. Title: the dates it covers. Four boxes.', extra: 'quad' },
+            { t: 'Reflection pages', d: 'The second reserved spread, or the next free one, for the longer reflection.' },
+          ]},
+          { phase: ['B', 'Look back'], items: [
+            { t: 'Quick thoughts', d: 'What was this notebook about? A few lines before you read anything.' },
+            { t: 'Read the notebook', d: 'Cover to cover. Fill in the four boxes as you go.', key: true },
+            { t: 'Longer reflection', d: 'Pull the four boxes together: the main lessons of this chapter.', key: true },
+          ]},
+          { phase: ['C', 'New notebook'], items: [
+            { t: 'Index', d: 'Put a {•} next to every collection. Still useful: leave it open. Not needed: {×}. Ask why for both.', key: true },
+            { t: 'Core collections', d: 'Index, future log and the new monthly spread. Copy over future log entries still ahead.' },
+            { t: 'Reserve the end', d: 'Title the last two spreads “Chapter log” and “Chapter reflection”, so they stay free.' },
+            { t: 'Open tasks', d: 'As in the monthly review. This month’s tasks go onto the new monthly list.', extra: FILTER },
+            { t: 'Collections', d: 'One at a time: improve the layout first, then copy over only what still matters.' },
+            { t: 'Goals', d: 'Carry over the goals that are still yours, each with its next step.', link: ['../goals/index.html', 'Open Goals'] },
+            { t: 'Focus', d: 'On the first page: the intention for this notebook. Keep the last one if it still fits.', key: true },
+          ], notes: [['Month ends too?', 'Do the monthly look back in the old notebook. Set up and plan the new month in the new one.']] },
         ],
       },
     ],
 
     monthQs: [
       'What keeps coming up in my notes?', 'What gave me energy, and what drained it?',
-      'How well did my actions match my weekly intentions?', 'Where did they drift apart?',
+      'How well did my actions match my weekly focus?', 'Where did they drift apart?',
       'What excuses do I make?', 'What do I keep telling myself about myself?',
       'What didn’t get done, and why?', 'Which goal no longer serves me?',
       'What surprised me in a good way?', 'What exactly am I changing next month?',
@@ -417,6 +407,7 @@ footer .links { display: flex; gap: 14px; }
       ['$', 'Expense', 'money spent, with the amount'],
       ['@', 'Newsletter idea', 'a topic or link for the newsletter'],
       ['△', 'Thoughts & feelings', 'my own reaction, how something lands (a delta: what changed in me)'],
+      ['♡', 'Time with significant other', 'an idea for something to do together'],
     ],
   };
 
@@ -436,8 +427,19 @@ footer .links { display: flex; gap: 14px; }
       hintKey: 'key step', hintKbd: '<kbd>X</kbd> ticks the next one · <kbd>Z</kbd> undo · <kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>Space</kbd> toggles',
       saved: t => `${t}: saved`, savedPart: (t, n, all) => `${t}: saved (${n} of ${all})`,
       histLead30: s => 'Last 30 days: ' + s, histEmpty: 'Nothing yet. Finished reviews will show up here.',
-      extras: { filter: 'Filter questions', qs: 'Reflection prompts', spread: 'Spread layout', quad: 'Four boxes' },
-      spread: [['Left · past week', 'reflection'], ['Right · coming week', 'tasks · intention · <span class="g">*</span>']],
+      extras: { filter: 'Filter questions', qs: 'Reflection prompts', spread: 'Spread layout', quad: 'Four boxes', signals: 'What to look for', whynot: 'Why didn’t it get done?' },
+      spread: [['Left · coming week', 'tasks · focus at the bottom'], ['Right · seven days', 'what’s planned for each day']],
+      signals: [
+        ['<strong>Lots of tasks in one area of life</strong>', 'Something is going on there. Give it more attention this week.'],
+        ['<strong>Sadness keeps coming up</strong>', 'Look for where it comes from.'],
+        ['<strong>Day pages are missing</strong>', 'You have too much on your plate. Make room this week.'],
+      ],
+      whynot: [
+        ['<strong>Too big?</strong>', 'Split it into smaller steps.'],
+        ['<strong>Can’t see the point?</strong>', 'Find one, or let it go. Maybe it doesn’t have to be you, or now.'],
+        ['<strong>Too much at once?</strong>', 'You’re taking on more than you have time for.'],
+      ],
+      whynotVerdict: 'Ask why instead of blaming yourself.',
       quad: [['What worked', 'how you work'], ['More of this', 'what’s good for me'], ['What didn’t work', 'how you work'], ['Less of this', 'what isn’t good for me']],
       filter: [
         ['<strong>Is it necessary?</strong> Would skipping it have serious consequences: work, bills, official matters?', 'Keep asking “why?” until you get to the heart of it. Choose actions you can influence, not outcomes. Yes → it stays. No → next.'],
@@ -460,8 +462,8 @@ footer .links { display: flex; gap: 14px; }
       core: [
         ['Index', 'At the front of the notebook. Collection name and page numbers. Add later parts next to them. Day pages don’t get indexed.'],
         ['Future log', 'The next few months on one spread. Everything with a date outside the current month goes here.'],
-        ['Monthly log', 'Left page: timeline, filled in after the fact. Right page: tasks from the future log, from last month and new ones.'],
-        ['Weekly log', 'Left page: reflection on the past week. Right page: tasks for the coming week.'],
+        ['Monthly log', 'Left page: the calendar, filled in every day. Right page: tasks for the month, with its focus at the bottom.'],
+        ['Weekly log', 'One or two pages of reflection on the past week. Then a spread: tasks on the left, the seven days on the right, the week’s focus at the bottom of the tasks.'],
         ['Day page', 'Date and page number. Takes as much space as it needs. Nothing gets set up in advance.'],
       ],
       quote: 'Every review asks the same questions, but the answers change over time. That’s why you keep coming back to them.',
@@ -617,10 +619,13 @@ footer .links { display: flex; gap: 14px; }
   function filterHtml() {
     return `<ol class="steps">${T.filter.map(([q, st]) => `<li>${q} <span>${st}</span></li>`).join('')}</ol><p class="steps-verdict">${T.verdict}</p>`;
   }
+  const listHtml = rows => `<ol class="steps">${rows.map(([q, st]) => `<li>${q} <span>${st}</span></li>`).join('')}</ol>`;
   const cells = (rows, cls) => `<div class="spread${cls ? ' ' + cls : ''}">${rows.map(([b, s]) => `<div><b>${b}</b>${s}</div>`).join('')}</div>`;
   const EXTRAS = {
     [FILTER]: filterHtml,
     qs: () => `<ul class="qs">${C.monthQs.map(q => `<li>${q}</li>`).join('')}</ul>`,
+    signals: () => listHtml(T.signals),
+    whynot: () => `${listHtml(T.whynot)}<p class="steps-verdict">${T.whynotVerdict}</p>`,
     spread: () => cells(T.spread),
     quad: () => cells(T.quad, 'quad'),
   };
@@ -640,8 +645,7 @@ footer .links { display: flex; gap: 14px; }
           const k = `${si}.${ii}`, on = done.has(k);
           const num = it.sub ? `${idx}.${++subIdx}` : (subIdx = 0, ++idx);
           const exKey = `${r.id}:${k}`;
-          const ex = it.extra && EXTRAS[it.extra];
-          const open = ex && (openExtras.has(exKey) || (it.open && !openExtras.has('!' + exKey)));
+          const exs = [].concat(it.extra || []).filter(x => EXTRAS[x]);
           return `
           <li${it.sub ? ' class="sub"' : ''}>
             <button class="item ${on ? 'done' : ''}" data-act="tick" data-k="${k}" role="checkbox" aria-checked="${on}">
@@ -653,10 +657,14 @@ footer .links { display: flex; gap: 14px; }
               </span>
             </button>
             ${it.link ? `<div class="extra"><a class="toggle" href="${it.link[0]}">${ICON_NEXT}${it.link[1]}</a></div>` : ''}
-            ${ex ? `<div class="extra">
-              <button class="toggle" data-act="extra" data-x="${exKey}" data-default="${it.open ? 1 : 0}" aria-expanded="${open}">${ICON_NEXT}${T.extras[it.extra]}</button>
-              ${open ? ex() : ''}
-            </div>` : ''}
+            ${exs.map((x, xi) => {
+              const key = xi ? `${exKey}:${x}` : exKey;
+              const open = openExtras.has(key) || (it.open && !openExtras.has('!' + key));
+              return `<div class="extra">
+              <button class="toggle" data-act="extra" data-x="${key}" data-default="${it.open ? 1 : 0}" aria-expanded="${open}">${ICON_NEXT}${T.extras[x]}</button>
+              ${open ? EXTRAS[x]() : ''}
+            </div>`;
+            }).join('')}
           </li>`;
         }).join('')}
       </ol>

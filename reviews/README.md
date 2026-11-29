@@ -25,11 +25,11 @@ A notebook review has a dozen or so steps, and it's easy to skip one, especially
 
 | | |
 |:-:|---|
-| **Morning** | 9 steps · new day page, three priorities for the day |
-| **Evening** | 8 steps · <code>×</code> on what's done, the rest through the filter, dates to the right place, one win, a headline for the day |
-| **Week** | 11 steps · reflection on the left page, tasks and intention on the right |
-| **Month** | 16 steps · reflection with prompts, migration, 3 + 3 |
-| **Chapter** | 8 steps · chapter log with four boxes, moving to a new notebook |
+| **Morning** | 10 steps · new page, recent days, today’s tasks and three priorities |
+| **Evening** | 7 steps · what happened, <code>×</code> on what's done, dates, the filter, one win, a headline |
+| **Week** | 11 steps · reflection pages, a new weekly spread, quick and longer reflection, migration, focus |
+| **Month** | 15 steps · set up first, reflection with prompts, migration, goals, 3 + 3, focus |
+| **Chapter** | 12 steps · chapter log with four boxes, a new notebook with its end reserved for the next chapter |
 
 Plus a **Cheat sheet**: symbols, the filter, how to log during the day and the core collections.
 
