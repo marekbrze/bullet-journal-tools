@@ -282,6 +282,43 @@ footer .links { display: flex; gap: 14px; }
   .card.feature { grid-template-columns: 44px 1fr; padding: 22px 18px; }
   .card.feature .ic { width: 44px; height: 44px; }
 }
+/* Home: Coming up widget */
+.up { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.up-empty { margin: 0; font-size: 14px; color: var(--muted); }
+.up-strip { display: grid; grid-template-columns: repeat(14, 1fr); gap: 2px; margin-top: 14px; }
+.up-day { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 4px 0 6px; border-radius: 6px; line-height: 1.2; }
+.up-day .wd { font-size: 10px; color: var(--faint); }
+.up-day .dn { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.up-day .mk { width: 7px; height: 7px; margin-top: 3px; }
+.up-day .mk.w { border-radius: 50%; background: var(--accent); }
+.up-day .mk.m { border-radius: 2px; background: var(--key); }
+.up-day .mk.wm { border-radius: 2px; background: linear-gradient(90deg, var(--accent) 50%, var(--key) 50%); }
+.up-day.today { background: var(--hover); }
+.up-day.today .dn { font-weight: 700; color: var(--text); }
+.up-day.mstart { border-left: 2px solid var(--key); border-radius: 0 6px 6px 0; }
+.up-day .mn { position: absolute; left: 0; top: -14px; font-size: 10px; font-weight: 600; color: var(--key); white-space: nowrap; }
+.up-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.up-bar .nx { min-width: 0; display: flex; align-items: center; gap: 4px 8px; flex-wrap: wrap; }
+.up-bar .nx b { color: var(--text); font-weight: 600; }
+.up-pill { display: inline-block; padding: 0 8px; border: 1px solid var(--key); border-radius: 999px; font-size: 11px; font-weight: 600; line-height: 18px; color: var(--key); white-space: nowrap; }
+.up .toggle { flex: none; cursor: pointer; }
+.up-list { list-style: none; margin: 10px 0 0; padding: 0; }
+.up-list li + li { border-top: 1px solid var(--line); }
+.up-list a { display: grid; grid-template-columns: 84px 1fr 16px; gap: 12px; align-items: start; padding: 10px 0; text-decoration: none; color: inherit; }
+.up-list .dt { font-size: 12px; color: var(--muted); }
+.up-list .dt b { display: block; font-size: 13px; color: var(--text); font-weight: 600; }
+.up-list .ti { font-size: 15px; font-weight: 550; }
+.up-list .sb { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); }
+.up-list ol { margin: 4px 0 0; padding-left: 18px; font-size: 13px; font-weight: 400; color: var(--muted); }
+.up-list .go { width: 16px; height: 16px; margin-top: 2px; color: var(--faint); }
+.up-list a:hover .go { color: var(--text); }
+.up-set-btn { margin-top: 6px; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); cursor: pointer; }
+.up-set-btn:hover { color: var(--text); }
+.up-set { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+.up-set label { display: flex; flex-direction: column; gap: 4px; }
+.up-set select { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); }
+.up button:focus-visible, .up a:focus-visible, .up select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 520px) { .up-list a { grid-template-columns: 76px 1fr 16px; gap: 10px; } }
 </style>
 </head>
 <body>
@@ -294,6 +331,7 @@ footer .links { display: flex; gap: 14px; }
     <span class="name">Reviews<svg class="go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></span>
     <span class="meta">Checklists for the morning, evening, week, month and chapter.</span>
   </a>
+  <section class="up" id="up" aria-label="Coming up reviews"><p class="up-empty">Your next week and month reviews show up here.</p></section>
   <p class="group-label">More tools</p>
   <ul class="cards">
     <li><a class="card" href="start/index.html">
@@ -319,5 +357,175 @@ footer .links { display: flex; gap: 14px; }
   </ul>
 </div></main>
 <footer><div class="wrap"><span>Bullet Journal® is a trademark of Ryder Carroll. This is an independent project, not affiliated with the method’s author.</span></div></footer>
+<script>
+(function () {
+  var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var WDL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var ML = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var KEY = 'home.v1';
+  var DEF = { weekday: 0, monthDay: 'last', open: false };
+
+  function day(y, m, d) { return new Date(y, m, d, 12); }
+  function addDays(dt, n) { return day(dt.getFullYear(), dt.getMonth(), dt.getDate() + n); }
+  function same(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+  function diff(a, b) { return Math.round((b - a) / 864e5); }
+  function fmt(dt) { return WD[dt.getDay()] + ' ' + dt.getDate() + ' ' + MS[dt.getMonth()]; }
+  function rel(n) { return n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days'; }
+
+  function cleanSettings(o) {
+    var s = { weekday: DEF.weekday, monthDay: DEF.monthDay, open: DEF.open };
+    if (o && typeof o === 'object') {
+      if (typeof o.weekday === 'number' && o.weekday >= 0 && o.weekday <= 6 && o.weekday % 1 === 0) s.weekday = o.weekday;
+      if (o.monthDay === 'first' || o.monthDay === 'last') s.monthDay = o.monthDay;
+      if (typeof o.open === 'boolean') s.open = o.open;
+    }
+    return s;
+  }
+  function load() {
+    try { return cleanSettings(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return cleanSettings(null); }
+  }
+  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+
+  // month review dates in a range
+  function monthReviews(from, to, mode) {
+    var out = [], y = from.getFullYear(), m = from.getMonth() - 1;
+    for (var i = 0; i < 40; i++, m++) {
+      var d = mode === 'first' ? day(y, m, 1) : day(y, m + 1, 0);
+      if (d >= from && d <= to) out.push(d);
+      if (d > to) break;
+    }
+    return out;
+  }
+  function weekReviews(from, to, wd) {
+    var out = [], d = from;
+    while (d.getDay() !== wd) d = addDays(d, 1);
+    for (; d <= to; d = addDays(d, 7)) out.push(d);
+    return out;
+  }
+  function isMonthReview(d, mode) {
+    return mode === 'first' ? d.getDate() === 1 : day(d.getFullYear(), d.getMonth(), d.getDate() + 1).getDate() === 1;
+  }
+  // the month a month review closes, and the one that follows
+  function monthNames(M, mode) {
+    var base = mode === 'first' ? day(M.getFullYear(), M.getMonth() - 1, 1) : day(M.getFullYear(), M.getMonth(), 1);
+    return { cur: ML[base.getMonth()], next: ML[(base.getMonth() + 1) % 12] };
+  }
+
+  function compute(today, s) {
+    today = day(today.getFullYear(), today.getMonth(), today.getDate());
+    var far = addDays(today, 70);
+    var weeks = weekReviews(today, far, s.weekday).slice(0, 2);
+    var months = monthReviews(today, far, s.monthDay);
+    var nextMonth = months[0];
+    var raw = weeks.map(function (d) { return { date: d, week: true, month: false }; });
+    if (nextMonth) {
+      var hit = raw.filter(function (e) { return same(e.date, nextMonth); })[0];
+      if (hit) hit.month = true; else raw.push({ date: nextMonth, week: false, month: true });
+    }
+    raw.sort(function (a, b) { return a.date - b.date; });
+    var events = [], prevSpecial = false;
+    raw.forEach(function (e, i) {
+      var ev = { date: e.date, n: diff(today, e.date), href: 'reviews/index.html#/r/' + (e.week && !e.month ? 'week' : 'month') };
+      if (e.week && e.month) {
+        var nm = monthNames(e.date, s.monthDay);
+        ev.kind = 'same'; ev.title = 'Month + week review';
+        ev.sub = nm.cur + ' → ' + nm.next + ', with your goal check-ins.';
+        ev.steps = ['Month review, all of it', 'Then the week review from B'];
+        ev.pill = 'Same day'; prevSpecial = true;
+      } else if (e.month) {
+        var nm2 = monthNames(e.date, s.monthDay);
+        ev.kind = 'month'; ev.title = 'Month review';
+        ev.sub = nm2.cur + ' → ' + nm2.next + ', with your goal check-ins.';
+        var w = weekReviews(addDays(e.date, -6), addDays(e.date, -1), s.weekday)[0];
+        if (w) ev.steps = ['Month review, all of it', 'Then finish the week review: C'];
+        prevSpecial = true;
+      } else {
+        ev.kind = 'week'; ev.title = 'Week review';
+        var M = null;
+        for (var k = 1; k < 7 && !M; k++) if (isMonthReview(addDays(e.date, k), s.monthDay)) M = addDays(e.date, k);
+        if (M) {
+          var md = diff(today, M);
+          var when = md === 0 ? 'today' : md === 1 ? 'tomorrow' : fmt(M);
+          ev.sub = 'Month ends ' + when + '. Do A without step 2, then B. Leave C for after the monthly review.';
+          ev.pill = 'Month ends ' + (md === 0 ? 'today' : md === 1 ? 'tomorrow' : fmt(M));
+          ev.kind = 'weeklinked'; prevSpecial = true;
+        } else {
+          ev.sub = i === 0 ? 'The usual order: set up, look back, look ahead.' : prevSpecial ? 'Back to the usual order.' : '';
+          prevSpecial = false;
+        }
+      }
+      events.push(ev);
+    });
+    // 14-day strip: Monday of this week to Sunday of next
+    var start = addDays(today, -((today.getDay() + 6) % 7));
+    var strip = [];
+    for (var i = 0; i < 14; i++) {
+      var d = addDays(start, i);
+      var w2 = d.getDay() === s.weekday, m2 = isMonthReview(d, s.monthDay);
+      var firstOfMonth = d.getDate() === 1 && i > 0;
+      var label = fmt(d) + (same(d, today) ? ' (today)' : '') + (w2 && m2 ? ' · week and month review' : w2 ? ' · week review' : m2 ? ' · month review' : '');
+      strip.push({ date: d, today: same(d, today), w: w2, m: m2, firstOfMonth: firstOfMonth, label: label });
+    }
+    return { events: events, strip: strip };
+  }
+
+  var UP = { compute: compute, fmt: fmt, rel: rel, cleanSettings: cleanSettings };
+  if (typeof document === 'undefined') { if (typeof module !== 'undefined') module.exports = UP; return; }
+
+  var root = document.getElementById('up');
+  if (!root) return;
+  var state = load();
+  var setOpen = false;
+  var CHEV = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
+
+  function render(focusId) {
+    var r = compute(new Date(), state), ev = r.events, h = '';
+    h += '<div class="up-strip" role="list">';
+    r.strip.forEach(function (c) {
+      h += '<div class="up-day' + (c.today ? ' today' : '') + (c.firstOfMonth ? ' mstart' : '') + '" role="listitem" aria-label="' + c.label + '">' +
+        (c.firstOfMonth ? '<span class="mn" aria-hidden="true">' + MS[c.date.getMonth()] + '</span>' : '') +
+        '<span class="wd" aria-hidden="true">' + WD[c.date.getDay()].charAt(0) + '</span>' +
+        '<span class="dn" aria-hidden="true">' + c.date.getDate() + '</span>' +
+        '<span class="mk' + (c.w && c.m ? ' wm' : c.w ? ' w' : c.m ? ' m' : '') + '" aria-hidden="true"></span></div>';
+    });
+    h += '</div>';
+    var f = ev[0];
+    h += '<div class="up-bar"><div class="nx">';
+    if (f) {
+      h += '<span><b>' + f.title + '</b> ' + (f.n <= 1 ? rel(f.n) : rel(f.n) + ', ' + fmt(f.date)) + '</span>';
+      if (f.pill) h += '<span class="up-pill">' + f.pill + '</span>';
+    }
+    h += '</div><button type="button" class="toggle" id="up-tg" aria-expanded="' + state.open + '" aria-controls="up-more">' + CHEV + '<span>' + (state.open ? 'Less' : 'Details') + '</span></button></div>';
+    h += '<div id="up-more"' + (state.open ? '' : ' hidden') + '><ul class="up-list">';
+    ev.forEach(function (e) {
+      h += '<li><a href="' + e.href + '"><span class="dt"><b>' + fmt(e.date) + '</b>' + rel(e.n) + '</span>' +
+        '<span class="ti">' + e.title + (e.sub ? '<span class="sb">' + e.sub + '</span>' : '') +
+        (e.steps ? '<ol>' + e.steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' : '') + '</span>' +
+        CHEV.replace('<svg ', '<svg class="go" ') + '</a></li>';
+    });
+    h += '</ul><button type="button" class="up-set-btn" id="up-sb" aria-expanded="' + setOpen + '">Week on ' + WDL[state.weekday] + 's · Month on the ' + (state.monthDay === 'first' ? 'first' : 'last') + ' day</button>';
+    if (setOpen) {
+      h += '<div class="up-set"><label>Week review on<select id="up-wd">';
+      [1, 2, 3, 4, 5, 6, 0].forEach(function (d) { h += '<option value="' + d + '"' + (d === state.weekday ? ' selected' : '') + '>' + WDL[d] + '</option>'; });
+      h += '</select></label><label>Month review on<select id="up-md"><option value="last"' + (state.monthDay === 'last' ? ' selected' : '') + '>the last day</option><option value="first"' + (state.monthDay === 'first' ? ' selected' : '') + '>the first day</option></select></label></div>';
+    }
+    h += '</div>';
+    root.innerHTML = h;
+    var tg = document.getElementById('up-tg'), sb = document.getElementById('up-sb');
+    tg.onclick = function () { state.open = !state.open; save(state); render('up-tg'); };
+    sb.onclick = function () { setOpen = !setOpen; render('up-sb'); };
+    var wd = document.getElementById('up-wd'), md = document.getElementById('up-md');
+    if (wd) wd.onchange = function () { state.weekday = parseInt(wd.value, 10); save(state); render('up-wd'); };
+    if (md) md.onchange = function () { state.monthDay = md.value === 'first' ? 'first' : 'last'; save(state); render('up-md'); };
+    if (focusId) { var el = document.getElementById(focusId); if (el) el.focus(); }
+  }
+
+  try {
+    render();
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) render(); });
+  } catch (e) { /* keep the static empty state */ }
+})();
+</script>
 </body>
 </html>

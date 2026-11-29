@@ -23,8 +23,8 @@ You write the goal in your notebook, by hand. The app only walks you through it,
 
 | | |
 |:-:|---|
-| **New goal** | 10 steps · a fresh spread: the picture of it done on the left; on the right one sentence with a date, why it matters, the “is it yours?” check, milestones worked backwards, a 30-day habit and your signature. Ends with today's smallest step, which you can do with [Start](../start/). |
-| **Check-in** | 8 steps · once a month or when the 30 days are up: reread, still yours?, milestones, what moved, the next 30 days and today's step. |
+| **New goal** | 11 steps · a fresh spread: the picture of it done and affirmations on the left; on the right one sentence with a date, why it matters, the “is it yours?” check, milestones worked backwards, a 30-day habit and your signature. Ends with today's smallest step, which you can do with [Start](../start/). |
+| **Check-in** | 6 steps · in the monthly review or when the 30 days are up: reread, still yours?, milestones, what moved, the next 30 days and the monthly list. |
 
 The home screen marks the check-in as due four weeks after the last one. History and Export / Import work like in the Reviews.
 

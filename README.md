@@ -18,6 +18,8 @@
 | [**Reset**](reset/) | A short checklist for your notebook when something went wrong: the facts, the thought spiral and the move against it, what you control, one move now. |
 | [**Reviews**](reviews/) | Review checklists: morning, evening, week, month, chapter. Tick the steps off one by one. |
 
+The home page also shows your coming week and month reviews, and how they line up when a month ends mid-week.
+
 No account, no server. Each tool keeps its data in your browser, with export to a file.
 
 ## Adding a tool

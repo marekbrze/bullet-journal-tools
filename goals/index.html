@@ -162,6 +162,10 @@ kbd {
 .item.done .d, .item.done .s { opacity: .6; }
 
 .extra { padding: 0 4px 14px 44px; }
+.steps { margin: 10px 0 0; padding-left: 20px; font-size: 14px; color: var(--muted); }
+.steps li { padding: 4px 0 4px 4px; }
+.steps li::marker { color: var(--faint); }
+.steps b { color: var(--text); font-weight: 550; }
 .toggle { background: none; border: 0; padding: 0; font-size: 13px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
 .toggle:hover { color: var(--text); }
 .toggle svg { width: 12px; height: 12px; transition: transform .15s; }
@@ -277,60 +281,44 @@ footer .links { display: flex; gap: 14px; }
       {
         id: 'new', group: 'new', title: 'New goal', when: 'A fresh spread in your notebook', time: '15–20 min',
         sections: [
-          {
-            phase: ['A', 'Picture it'],
-            items: [
-              { t: 'Fresh spread', d: 'Next free spread in your notebook. Title: the goal in a few words. Add it to the index.', extra: 'layout', open: true },
-              { t: 'Picture it done', d: 'On the left page, write a few lines about the day it’s real. Where are you, what do you see, what has changed? Don’t edit.', s: 'If it doesn’t make you want it a little, push it further.' },
-            ],
-          },
-          {
-            phase: ['B', 'Commit'],
-            items: [
-              { t: 'One sentence', d: 'At the top of the right page: the goal in one concrete sentence, with a date.', s: 'Concrete enough that you’ll know when it’s done.', key: true },
-              { t: 'Why it matters', d: 'One line under it: why you want it.' },
-              { t: 'Is it yours?', d: 'Say the sentence out loud. Notice the reaction: a spark, nothing, or a weight.', s: 'Nothing usually means too small: make it bigger. A weight usually means it’s someone else’s goal: rewrite it as your own, or drop it.', key: true },
-            ],
-          },
-          {
-            phase: ['C', 'Work it back'],
-            items: [
-              { t: 'Milestones', d: 'Ask what has to be true just before the finish, then just before that. Write three to five, then number them in the order you’ll reach them.' },
-              { t: 'Next 30 days', d: 'One habit you control for the next 30 days, not a result. Write it with today’s date and the date 30 days from now.', s: 'Small enough that you’ll keep it on most days.', key: true },
-              { t: 'Sign it', d: 'Date and sign the page. It’s a contract with yourself.' },
-              { t: 'Dates', d: 'Put the goal’s date and the 30-day check-in in your future log or calendar ({<}).' },
-              { t: 'Today', d: 'The smallest step towards it today, as a {*} task on today’s page. Then do it.', key: true, link: ['../start/index.html', 'Do it with Start'] },
-            ],
-          },
+          { phase: ['A', 'Picture it'], items: [
+            { t: 'Fresh spread', d: 'Next free spread in your notebook. Title: the goal in a few words. Add it to the index.', extra: 'layout' },
+            { t: 'Picture it done', d: 'On the left page, a few lines about the day it’s real. Where are you, what has changed? Don’t edit.' },
+          ]},
+          { phase: ['B', 'Commit'], items: [
+            { t: 'One sentence', d: 'At the top of the right page: the goal in one concrete sentence, with a date.', key: true },
+            { t: 'Why it matters', d: 'One line under it: why you want it.' },
+            { t: 'Is it yours?', d: 'Say the sentence out loud. Notice the reaction: a spark, nothing, or a weight.', key: true, extra: 'reaction' },
+            { t: 'Affirmations', d: 'At the bottom of the left page: two or three sentences in the present tense, as if it’s already true. You’ll write them each morning.' },
+          ]},
+          { phase: ['C', 'Work it back'], items: [
+            { t: 'Milestones', d: 'What has to be true just before the finish, then just before that? Three to five, numbered in order.' },
+            { t: 'Next 30 days', d: 'One habit you control for the next 30 days, not a result. Write it with both dates.', key: true },
+            { t: 'Sign it', d: 'Date and sign the page. It’s a contract with yourself.' },
+            { t: 'Monthly list', d: 'The first steps go on this month’s task list. The goal’s date goes in the future log {<}.' },
+            { t: 'Today', d: 'The smallest step towards it today, as a {*} task on today’s page. Then do it.', key: true, link: ['../start/index.html', 'Do it with Start'] },
+          ]},
         ],
       },
       {
-        id: 'checkin', group: 'regular', title: 'Check-in', when: 'Once a month, or when the 30 days are up', time: '5–10 min',
+        id: 'checkin', group: 'regular', title: 'Check-in', when: 'In the monthly review, or when the 30 days are up', time: '5–10 min',
         sections: [
-          {
-            phase: ['A', 'Look back'],
-            items: [
-              { t: 'Reread', d: 'Open the goal’s spread and read all of it, the picture too.' },
-              { t: 'Still yours?', d: 'Say the goal out loud again. A spark, nothing, or a weight?', s: 'Nothing or a weight: make it bigger, make it yours again, or let it go. Letting go of a goal that no longer fits is a decision, not a failure.', key: true },
-              { t: 'Milestones', d: 'Tick off ({×}) the ones you’ve reached.' },
-              { t: 'What moved', d: 'One line under the 30-day habit: what moved this month. Write down what you did, not what you didn’t.' },
-            ],
-          },
-          {
-            phase: ['B', 'Look ahead'],
-            items: [
-              { t: 'Next 30 days', d: 'Keep the habit, or change what didn’t work. Write the new block with its dates.', key: true },
-              { t: 'Monthly list', d: 'Put the next steps on this month’s task list.' },
-              { t: 'Dates', d: 'Next check-in in your future log or calendar ({<}).' },
-              { t: 'Today', d: 'One small step for today, marked {*}.', key: true, link: ['../start/index.html', 'Do it with Start'] },
-            ],
-            notes: [['Reached it?', 'Write the date on the goal’s page and tick it off ({×}) in the index. Then picture the next one.']],
-          },
+          { phase: ['A', 'Look back'], items: [
+            { t: 'Reread', d: 'Open the goal’s spread and read all of it, the picture and affirmations too.' },
+            { t: 'Still yours?', d: 'Say the goal out loud again. A spark, nothing, or a weight?', key: true, extra: 'reaction' },
+            { t: 'Milestones', d: 'Tick off {×} the ones you’ve reached.' },
+            { t: 'What moved', d: 'One line under the 30-day habit: what you did this month, not what you didn’t.' },
+          ]},
+          { phase: ['B', 'Look ahead'], items: [
+            { t: 'Next 30 days', d: 'Keep the habit, or change what didn’t work. Write the new block with its dates.', key: true },
+            { t: 'Monthly list', d: 'Put the next steps on this month’s task list. Goal changed? Update the affirmations too.' },
+          ], notes: [['Reached it?', 'Write the date on the goal’s page and tick it off ({×}) in the index. Then picture the next one.']] },
         ],
       },
     ],
     extras: {
-      layout: ['Spread layout', '<div class="spread"><div><b>Left · picture</b>the day it’s real</div><div><b>Right · contract</b>goal + date · why · milestones · 30 days · signature</div></div>'],
+      layout: ['Spread layout', '<div class="spread"><div><b>Left · picture</b>the day it’s real · affirmations at the bottom</div><div><b>Right · contract</b>goal + date · why · milestones · 30 days · signature</div></div>'],
+      reaction: ['What the reaction means', '<ol class="steps"><li><b>A spark</b> <span>It’s yours. Keep going.</span></li><li><b>Nothing</b> <span>Usually too small. Make it bigger.</span></li><li><b>A weight</b> <span>Usually someone else’s goal. Rewrite it as your own, or let it go. Letting go of a goal that no longer fits is a decision, not a failure.</span></li></ol>'],
     },
   };
 
